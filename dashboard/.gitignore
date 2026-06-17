@@ -1,5 +1,12 @@
-# Secrets
-.env*
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 
 # Dependencies
 node_modules
