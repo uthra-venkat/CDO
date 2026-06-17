@@ -1,0 +1,243 @@
+{
+  "meeting_name": "string",
+  "analyzed_at": "2026-05-12T13:25:38.120671",
+  "model": "gemini-2.5-flash",
+  "analysis": {
+    "summary": "The meeting began with a logistical update regarding Ayush's delayed attendance. The team decided to focus on the \"Rekha charger project,\" specifically starting with the Statement of Work (SOW). Suryaa K S was assigned to cover contact management, noting a gap in knowledge about Ayush's recent contributions. Harshit S provided a detailed explanation of the Request for Proposal (RFP) process, describing how client problem statements are addressed by leveraging Bolt's internal knowledge base to generate solutions, and outlined the two key components: RFP document handling and extracting client deliverables. Harshit S provided an overview of a project designed to automate RFP (Request for Proposal) response generation. The project involves handling client RFP documents, extracting deliverables, and generating responses using Bolt's knowledge base and previous RFP archives. It is planned in two phases: Phase 1 focuses on a chatbot integrated into MS Teams that can extract deliverables from RFP documents and provide company capabilities from a SharePoint-based knowledge base. Phase 2 involves generating full responses for multiple deliverables within a template uploaded by a Bid Manager. Bold is expected to provide a SharePoint link folder containing knowledge base documents. The meeting discussed the current infrastructure setup for RFP processing, utilizing GCP and GCS buckets for storing sample documents. The team has tested both a Rag engine and GCP's agent search platform. A key limitation was identified with the Rag engine, requiring manual triggering for embedding creation. To address this, the team decided to shift to the agent search platform, which offers automated embedding creation for new documents. The meeting provided updates on the agent search platform, noting its automated embedding creation and the shift to an agent platform. Harshit S shared a code snippet with Gurunathan T for connecting the agent search application and committed to sharing a detailed document. Abinaya M and Swathi S indicated they would review the information and follow up with questions. The discussion then moved to the contract management system, with Suryaa K S presenting, despite a brief audio issue. Gurunathan T highlighted the ongoing exploration for storing multiple RFP documents in a GCS bucket. Gurunathan T presented the current status of the RFP ingestion and extraction process, detailing how documents are processed, key information extracted into JSON, and the subsequent storage requirements in BigQuery and for vector search. He explained the current implementation uses local storage for testing, with plans to use GCS buckets for demos and SharePoint for production RFP document storage. The pipeline is designed for automatic triggering without a UI. Due to the time required for a live demonstration, Swathi S requested a recorded demo. There was also a discussion regarding the availability of an overall architecture diagram, with Harshit S clarifying that a complete, integrated architecture diagram is not yet available as the project is currently divided into two separate parts. The meeting covered the project's architecture, which might vary from current implementation, and the delivery approach. A document related to the architecture needs to be shared. The team is currently relying on an LLM for deliverables and needs to evaluate their consistency. A significant concern is the absence of a specific timeline for Phase One, though a prototype is required soon for a demo. The discussion also briefly introduced a contract data management system. The meeting focused on a contract management system designed to extract key terms from large contracts, which can range from 200 to over 1000 pages. The system reads entire contracts, identifies 42 pre-specified key terms, and displays them in a user interface for business users. It supports various document formats including digital and scanned PDFs, Word, Excel, and plain text, with built-in fallback for unsupported file types. The processing involves breaking down large documents into smaller chunks, generating JSON summaries for each chunk asynchronously, and then consolidating these into a final JSON summary using an LLM for user presentation. Suryaa K S provided an update on the contract processing system, detailing implemented features like LLM-based JSON consolidation and AI-generated summaries. They also outlined upcoming work, including the implementation of contract compliance checking, development of a contract-based chatbot, and UI enhancements such as side-by-side document viewing and a comprehensive dashboard for contract status and compliance. Lomidi Venkata Sai Sanuhya raised a clarifying question about extracting specific terms. The meeting primarily focused on Suryaa K S explaining the contract term extraction process. Suryaa detailed how specific terms, provided by Colt, are extracted from contract documents using an LLM after a chunking process. The extracted terms are then compiled into JSONs and stored in MongoDB for future reference. Suryaa also demonstrated the UI, highlighting features for uploading single or bulk documents and viewing extracted terms such as 'suppliers, name, address, buyer legal entity, service identifier, service terms, service descriptions'. It was noted that the UI has recently been updated, and there are overview and filter options available. The meeting provided an overview of a document and UI features, noting that the current UI is an older version. Key development tasks were identified: calculating a complaint score for contracts and continuing chatbot development, with Ayush currently working on the chatbot architecture. A significant delivery challenge was raised regarding the inability to store raw PDF files and processed documents, which is necessary for rendering them on the UI. Attendees were asked to share relevant documents and a demo video in the chat and to provide access to the SOW server. A follow-up meeting is scheduled for tomorrow. The meeting is concluding, with Dev Darshan confirming closure and scheduling a follow-up call for tomorrow at the same time to continue discussions and address any pending questions.",
+    "key_decisions": [
+      "{'decision': 'Agreed to start with the SOW.', 'decided_by': 'Thirumal Alagu, Harshit S'}",
+      "{'decision': 'Shifted to the agent platform (Vertex AI Search, to be renamed Agent Search) for automated embedding creation.', 'made_by': 'Harshit S (stated decision)', 'context': 'To overcome the limitation of the Rag engine requiring manual embedding creation for new documents.'}",
+      "{'decision': 'Start with the Rekha charger project.', 'decided_by': 'Harshit S, Dev Darshan'}",
+      "{'decision': 'RFP documents will be stored in SharePoint, but GCS buckets will be used for demo purposes.', 'owner': 'Unknown'}",
+      "{'decision': 'Reaffirmed decision to start from the SOW.', 'decided_by': 'Thirumal Alagu'}"
+    ],
+    "action_items": [
+      {
+        "action": "Cover contact management.",
+        "owner": "Suryaa K S",
+        "due": "Not specified"
+      },
+      {
+        "action": "Ask 'him' (unspecified person).",
+        "owner": "Harshit S",
+        "due": "Not specified"
+      },
+      {
+        "action": "Review content and contact Harshit S if doubts arise.",
+        "owner": "Abinaya M",
+        "due": "Not specified"
+      },
+      {
+        "action": "Share a document containing all the content shown.",
+        "owner": "Harshit S",
+        "due": "Not specified"
+      },
+      {
+        "action": "Reiterate understanding of the complete repository and data flow.",
+        "owner": "Swathi S",
+        "due": "Not specified"
+      },
+      {
+        "action": "Build up (specifics not detailed).",
+        "owner": "Gurunathan T",
+        "due": "Not specified"
+      },
+      {
+        "action": "Share screen.",
+        "owner": "Gurunathan T",
+        "due": "Not specified"
+      },
+      {
+        "action": "Record a demo and post it.",
+        "owner": "Gurunathan T",
+        "due": "Not specified"
+      },
+      {
+        "action": "Share the document (architecture/project details).",
+        "owner": "Gurunathan T",
+        "due": "Not specified"
+      },
+      {
+        "action": "Evaluate whether the deliverables provided by the LLM are consistent.",
+        "owner": "Gurunathan T",
+        "due": "Not specified"
+      },
+      {
+        "action": "Get the prototype ready.",
+        "owner": "Suryaa K S",
+        "due": "As soon as possible"
+      },
+      {
+        "action": "Show the basic prototype in the Phase One demo.",
+        "owner": "Suryaa K S",
+        "due": "Once time is allocated from the code"
+      },
+      {
+        "action": "Start expanding on the process.",
+        "owner": "Suryaa K S",
+        "due": "Upon prototype confirmation"
+      },
+      {
+        "action": "Share the code repository so attendees can see the 42 terms and their descriptions.",
+        "owner": "Suryaa K S",
+        "due": "Not specified"
+      },
+      {
+        "action": "Implement compliance checking for contracts, including cross-verification against compliance terms and displaying a compliance score to the user.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      },
+      {
+        "action": "Build the chatbot functionality to answer questions about processed documents and overall document statistics.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      },
+      {
+        "action": "Implement a UI feature to display documents side-by-side with JSON responses.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      },
+      {
+        "action": "Implement a dashboard in the UI to show contract storage count, status, and compliance alignment.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      },
+      {
+        "action": "Find out how to calculate the complaint score for the contract.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      },
+      {
+        "action": "Continue working on the chatbot.",
+        "owner": "Ayush",
+        "due": "Not specified"
+      },
+      {
+        "action": "Store raw PDF files to enable preview on the UI.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      },
+      {
+        "action": "Find ways to store processed documents (beyond JSON) for rendering.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      },
+      {
+        "action": "Drop the demo video and documentation in the chat.",
+        "owner": "Suryaa K S, Harshit S",
+        "due": "Not specified"
+      },
+      {
+        "action": "Give access to the SOW server.",
+        "owner": "Unknown",
+        "due": "Not specified"
+      }
+    ],
+    "risks": [
+      "{'risk': 'Potential complexity or delay in finding ways to store documents, as this part is new to Suryaa K S.', 'owner': 'Suryaa K S'}",
+      "The architecture shown might vary from what has been implemented till now.",
+      "{'risk': 'Lack of alternated real data for testing and operations.', 'mitigation': 'Currently using GCP infrastructure with cloud GCS buckets to store sample documents.', 'impact': 'Potential impact on the accuracy or representativeness of testing if real data is not acquired.'}",
+      "Current reliance on the LLM to provide deliverables without evaluation for consistency.",
+      "{'risk': 'The current system is not storing processed documents (beyond JSON), which is required for rendering.', 'owner': 'Unknown'}",
+      "{'risk': 'The current system is not storing raw PDF files, which is required to show PDF preview on the UI.', 'owner': 'Unknown'}",
+      "Unresolved approach for storing multiple documents per RFP in a GCS bucket, requiring exploration of ways to handle this complexity. (Owner: Gurunathan T)"
+    ],
+    "escalations": [
+      "Suryaa K S's audio was not clear, impacting communication during the meeting. (Owner: Suryaa K S)",
+      "There is no specific timeline provided for Phase One delivery.",
+      "{'issue': 'The Rag engine has a limitation requiring manual triggering of embedding creation for new documents.', 'impact': 'Inefficiency and potential delays in processing new RFP documents as embeddings need to be manually updated.', 'status': 'Addressed by shifting to the agent platform.'}"
+    ],
+    "attendees_mentioned": [
+      "Karthik",
+      "Paul",
+      "Suryaa K S",
+      "Swathi S",
+      "Ayush",
+      "Abinaya M",
+      "Gurunathan T",
+      "Priya",
+      "Gopalan",
+      "Thirumal Alagu",
+      "Dev Darshan",
+      "Swathi",
+      "Guru",
+      "Lomidi Venkata Sai Sanuhya",
+      "Sai",
+      "Harshit S"
+    ],
+    "sentiment": "Neutral",
+    "topics": [
+      "Contract compliance checking and scoring",
+      "Meeting Follow-up",
+      "GCS bucket",
+      "Chatbot development for contract interaction",
+      "Contract management system",
+      "SOW Server Access",
+      "LLM integration for term extraction",
+      "Knowledge base integration",
+      "User Interface (UI) features",
+      "LLM Deliverables",
+      "LLM Integration",
+      "Contract term extraction",
+      "Delivery Methodology",
+      "Demo",
+      "GCP infrastructure",
+      "Agent search",
+      "Automation",
+      "Phase One Status",
+      "Prototype Development",
+      "Key Term Extraction",
+      "LLM processing and JSON consolidation",
+      "Complaint Score Calculation",
+      "Deliverable extraction",
+      "System Capabilities",
+      "Response generation",
+      "Rekha charger project",
+      "AI agent search platform",
+      "Bolt's capabilities",
+      "UI updates and features (overview, filter)",
+      "Document Storage",
+      "RFP Ingestion",
+      "Architecture Diagram",
+      "Client problem statements",
+      "Future meeting scheduling",
+      "RFP ingestion",
+      "Document storage",
+      "Statement of Work (SOW)",
+      "Embedding creation",
+      "File Handling",
+      "MS Teams integration",
+      "Chatbot development",
+      "Code snippet",
+      "Contract Management System",
+      "Repository review",
+      "GCS buckets",
+      "Viewing extracted contract terms",
+      "PDF Storage and Rendering",
+      "Solution generation",
+      "RFP document handling",
+      "Document Extraction",
+      "Rag engine",
+      "Data storage in MongoDB",
+      "Project Architecture",
+      "Data Storage",
+      "Chatbot Development",
+      "Meeting closure",
+      "Data sources",
+      "Contract Data Management System",
+      "Python connectivity",
+      "UI functionality for document upload",
+      "Project Status",
+      "Dashboard for contract status and compliance",
+      "Contract term extraction process",
+      "Documentation sharing",
+      "RFP processing",
+      "Project phases",
+      "Contact management",
+      "Request for Proposal (RFP) process",
+      "Document Overview",
+      "UI Features",
+      "Document Processing"
+    ]
+  }
+}
